@@ -1,2 +1,14 @@
 @import 'tailwindcss';
 @plugin "daisyui";
+
+.title-font {
+    font-family: "Gaegu", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.text-font {
+    font-family: "Patrick Hand SC", serif;
+    font-weight: 400;
+    font-style: normal;
+}
