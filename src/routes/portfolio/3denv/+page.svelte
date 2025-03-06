@@ -6,13 +6,20 @@
     import arcade4 from "$lib/imgs/arcade4.jpg"
     import bathroom1 from "$lib/imgs/bathroom1.jpg"
     import bathroom2 from "$lib/imgs/bathroom2.jpg"
-const arcadeimages = [
+    import lighthouse1 from "$lib/imgs/lighthouse1.png"
+
+    const arcadeimages = [
 arcade1,arcade2,arcade3,arcade4
 ]
 
 const bathroomimages = [
 bathroom1,bathroom2
 ]
+
+const lighthouseimages = [
+lighthouse1
+]
+
 </script>
 
 <main>
@@ -58,6 +65,8 @@ font-size: 5vw;
 
 <div class = "descriptionbathroom text font">
     <p>Beautiful Bathroom - 2023</p>
+
+    </div>
     
     <Carousel
     images={bathroomimages}
@@ -82,4 +91,23 @@ font-size: 5vw;
        
         </style>
 
+<div class = "descriptionlighthouse text font">
+    <p>Cozy Lighthouse - 2023</p>
+
+    </div>
+    
+    <Carousel
+    images={lighthouseimages}
+    imageWidth={800}
+    />
+    
+    <style>
+    .descriptionlighthouse {
+        font-size: 2vw;
+        padding-top: 10px;
+    }
+</style>
+
 </main>
+
+
