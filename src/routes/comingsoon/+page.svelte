@@ -35,6 +35,9 @@
         animation-timing-function: linear;
     }
     .cs-txt {
+        width: 100dvw;
+        height: 4vw;
+        text-align: center;
         animation-name: pulse;
         animation-duration: 4s;
         animation-iteration-count: infinite;
