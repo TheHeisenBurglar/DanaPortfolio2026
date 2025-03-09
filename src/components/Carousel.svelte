@@ -20,12 +20,13 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    overflow-x: hidden;
+    overflow-x: visible;
   }
   #carousel-images {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
+    padding-bottom:30px;
 
   }
 

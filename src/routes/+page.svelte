@@ -18,6 +18,8 @@
     import texture from '$lib/svg/texture.svg'
     import indesign from '$lib/svg/texture.svg'
     import blender from '$lib/svg/blender.svg'
+	import { goto } from '$app/navigation';
+
 </script>
 <div class="content-grid">
     <div class="logo">
@@ -25,13 +27,14 @@
     </div>
     <div class="table-grid" >
         <img src={tableSvg} class="table-img"/>
-        <img src={ball1} class="table-ball ball1"/>
-        <img src={ball2} class="table-ball ball2"/>
-        <img src={ball3} class="table-ball ball3"/>
-        <img src={ball4} class="table-ball ball4"/>
-        <img src={ball5} class="table-ball ball5"/>
-        <img src={ball6} class="table-ball ball6"/>
+        <img src={ball1} class="table-ball ball1" onclick={()=>{goto("/portfolio/3denv")}}/>
+        <img src={ball2} class="table-ball ball2" onclick={()=>{goto("/portfolio/graphicdesign")}}/>
+        <img src={ball3} class="table-ball ball3" onclick={()=>{goto("/comingsoon")}}/>
+        <img src={ball4} class="table-ball ball4" onclick={()=>{goto("/portfolio/3dassets")}}/>
+        <img src={ball5} class="table-ball ball5" onclick={()=>{goto("/portfolio/illustrations&digitalart")}}/>
+        <img src={ball6} class="table-ball ball6" onclick={()=>{goto("/portfolio/paintings&sculptures")}}/>
     </div>
+
     <div class="hero">
         <div class="about-me">
             <h1 class="about-h1 title-font">About Me</h1>
@@ -94,7 +97,7 @@
     .logo-font {
         font-size: 8vw;
     }
-    .table-grid {
+    .table-grid{
         height: 50vw;
         display:grid;
         grid-template-columns: 10% 10% 10% 10% 10% 10% 10% 10% 10% 10%;
@@ -118,7 +121,7 @@
         /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
         box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
     }
-    .ball1 {
+    .ball1{
         grid-column: 3;
         grid-row: 3;
     }
