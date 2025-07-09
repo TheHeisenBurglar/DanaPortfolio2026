@@ -16,9 +16,8 @@ spellbook1
     <div class= "text-container m-auto text-font">
         <div class= "assetdescription">
             <p> Though I do not have many 3D assets/hero props to show at the moment. I do have a current 
-                project that I am working on which you can see
-                <a class="btncurrent" href="/comingsoon">HERE</a>
-                that will be sure to fill this page out in the coming months/years. I believe props are a 
+                project that I am working on a project that I'm very excited about that will 
+                give me a ton of cool assets to show off. I believe props are a 
                 large part of making an environment cohesive and realistic.</p>
             </div>
             </div>

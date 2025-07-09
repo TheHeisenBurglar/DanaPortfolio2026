@@ -14,12 +14,13 @@
 		  <svg xmlns="http://www.w3.org/2000/svg" class="h-[2vw] w-[2vw]" fill="none" viewBox="0 0 24 24" stroke="#000000"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
 		</div>
 		<ul class="menu bg-white w-56 dropdown-content m-2 rounded-[20px] text-font">
+			<li><a class="bg-black m-1 rounded-full text-lg" href="/portfolio/gamedev">Game Development</a></li>
 			<li><a class="bg-black m-1 rounded-full text-lg" href="/portfolio/3denv">3D Environments</a></li>
 			<li><a class="bg-black m-1 rounded-full  text-lg" href="/portfolio/3dassets">3D Assets</a></li>
 			<li><a class="bg-black m-1 rounded-full text-lg" href="/portfolio/graphicdesign">Graphic Design</a></li>
 			<li><a class="bg-black m-1 rounded-full text-lg" href="/portfolio/illustrations&digitalart">Illustrations / Digital Art</a></li>
 			<li><a class="bg-black m-1 rounded-full text-lg" href="/portfolio/paintings&sculptures">Paintings / Sculptures</a></li>
-			<li><a class="bg-black m-1 rounded-full text-lg" href="/comingsoon">Concepts / Projects</a></li>
+			
 		</ul>
 		<!-- <ul
 		  tabindex="0"
