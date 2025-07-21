@@ -63,7 +63,7 @@
         <button class="btn bg-white text-black contact-btn title-font">Send</button>
     </div>
     <h1 class="link-header-font m-auto">Links</h1>
-    <a class="link-font m-auto" href="dmbsth99.artstation.com">dmbsth99.artstation.com</a>
+    <a class="link-font m-auto" href="dmbsth99.artstation.com">https://www.artstation.com/dmbsth99</a>
     <a class="link-font m-auto" href="https://www.linkedin.com/in/dana-st-hill-7907032b9/">https://www.linkedin.com/in/dana-st-hill-7907032b9/</a>
     <a class="link-font m-auto" href="https://www.instagram.com/danast.h">https://www.instagram.com/danast.h</a>
 </div>
