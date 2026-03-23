@@ -1,6 +1,5 @@
 <script>
     import logoSvg from '$lib/svg/logo.svg'
-    import tableSvg from '$lib/svg/table-02.svg'
     import headshot from '$lib/imgs/headshot.jpg'
     
     import ball1 from '$lib/svg/balls-04.svg'
@@ -11,260 +10,373 @@
     import ball6 from '$lib/svg/balls-09.svg'
 
     import softwareKnowledge from '$lib/svg/softwareKnowledge-01.svg'
-	import { goto } from '$app/navigation';
+    import { goto } from '$app/navigation';
 
+    const portfolioLinks = [
+        { ball: ball1, path: "/portfolio/3denv",                    label: "3D Environments",        class: "ball1" },
+        { ball: ball2, path: "/portfolio/graphicdesign",             label: "Graphic Design",          class: "ball2" },
+        { ball: ball3, path: "/portfolio/gamedev",                   label: "Game Dev",                class: "ball3" },
+        { ball: ball4, path: "/portfolio/3dassets",                  label: "3D Assets",               class: "ball4" },
+        { ball: ball5, path: "/portfolio/illustrations&digitalart",  label: "Illustrations",           class: "ball5" },
+        { ball: ball6, path: "/portfolio/paintings&sculptures",      label: "Paintings & Sculptures",  class: "ball6" },
+    ];
 </script>
-<div class="content-grid">
-    <div class="logo">
-        <img src={logoSvg} class="logoImg"/> <h1 class="logo-font">Dana St.Hill</h1><br>
-            
-        
-    </div>
-    <p class = "specialtytitle">Game Developer / 2d and 3d Artist</p>
-    <div class="table-grid" >
-        <img src={tableSvg} class="table-img"/>
-        <img src={ball1} class="table-ball ball1" onclick={()=>{goto("/portfolio/3denv")}}/>
-        <img src={ball2} class="table-ball ball2" onclick={()=>{goto("/portfolio/graphicdesign")}}/>
-        <img src={ball3} class="table-ball ball3" onclick={()=>{goto("/portfolio/gamedev")}}/>
-        <img src={ball4} class="table-ball ball4" onclick={()=>{goto("/portfolio/3dassets")}}/>
-        <img src={ball5} class="table-ball ball5" onclick={()=>{goto("/portfolio/illustrations&digitalart")}}/>
-        <img src={ball6} class="table-ball ball6" onclick={()=>{goto("/portfolio/paintings&sculptures")}}/>
-    </div>
 
-    <div class="hero">
-        <div class="about-me">
-            <h1 class="about-h1 title-font">About Me</h1>
-            <img src={headshot} class="about-img"/>
-            <p class="about-p text-font">
-                As a lifelong artist, hobbyist, and designer, 
-                I've cultivated a diverse skill set and a wealth of experience across a wide range of mediums.  
-                My artistic journey began as most do, with a childhood fascination for art, and I've since 
-                explored primarily 3d environment creation, graphic design, painting, sculpture and game design.  
-                However, I do not limit myself to just these as I also hold a strong fascination for everything 
-                from puppetry to woodworking. Throughout my artistic career I have had the privilege of working 
-                as an art teacher for ceramics, owning my own creative business, design sets for theatrical productions
-                and working with a mentor to create a demo reel for 3d art that I am incredibly proud of. I'm 
-                passionate about exploring the many faces of the artistic field and I'm eager to collaborate with 
-                fellow creatives and contribute my skills to projects that inspire and continue my pursuit of learning.</p>
+<!-- ── Hero ─────────────────────────────────────────── -->
+<section class="hero">
+    <div class="logo">
+        <img src={logoSvg} class="logoImg" alt="Dana St. Hill logo" />
+        <h1 class="logo-font">Dana St. Hill</h1>
+    </div>
+    <p class="specialtytitle">Game Developer &nbsp;/&nbsp; 2D &amp; 3D Artist</p>
+</section>
+
+<!-- ── Balls ───────────────────────────────────────────── -->
+<section class="section-wrapper">
+    <div class="balls-grid">
+        {#each portfolioLinks as { ball, path, label }}
+            <button class="ball-btn" onclick={() => goto(path)}>
+                <img src={ball} alt={label} class="ball-img" />
+                <span class="ball-label">{label}</span>
+            </button>
+        {/each}
+    </div>
+</section>
+
+<!-- ── About ─────────────────────────────────────────── -->
+<section class="section-wrapper">
+    <div class="about">
+        <h2 class="section-heading about-title">About Me</h2>
+        <div class="about-body">
+            <img src={headshot} class="about-headshot" alt="A selfie of Dana St. Hill" />
+            <p class="about-text">
+                As a lifelong artist, hobbyist, and designer, I've cultivated a diverse skill set
+                and a wealth of experience across a wide range of mediums. My artistic journey
+                began as most do, with a childhood fascination for art, and I've since explored
+                primarily 3D environment creation, graphic design, painting, sculpture and game
+                design. However, I do not limit myself to just these — I also hold a strong
+                fascination for everything from puppetry to woodworking. Throughout my artistic
+                career I have had the privilege of working as an art teacher for ceramics, owning
+                my own creative business, designing sets for theatrical productions and working
+                with a mentor to create a demo reel for 3D art that I am incredibly proud of.
+                I'm passionate about exploring the many faces of the artistic field and eager to
+                collaborate with fellow creatives and contribute my skills to projects that inspire.
+            </p>
         </div>
     </div>
-    <h1 class="title-font ml-10">Skills and Knowledge:</h1>
+</section>
+
+<!-- ── Skills ────────────────────────────────────────── -->
+<section class="section-wrapper">
+    <h2 class="section-heading">Skills &amp; Knowledge</h2>
     <div class="knowledge">
-        <img src={softwareKnowledge} class = "softwares"/>
+        <img src={softwareKnowledge} class="softwares" alt="Software and tools I know" />
     </div>
+</section>
+
+<!-- ── Contact ───────────────────────────────────────── -->
+<section class="section-wrapper">
+    <h2 class="section-heading">Contact</h2>
     <div class="contact">
-        <h1 class="title-font text-black contact-header">Contact</h1>
-        <h1 class="title-font text-black contact-label">Name:</h1>
-        <h1 class="title-font text-black contact-label">Email:</h1>
-        <h1 class="title-font text-black contact-label">Message:</h1>
-        <input type="text" placeholder=" Enter your name..." class="contact-name text-black title-font"/>
-        <input type="email" placeholder=" Enter your email..." class="contact-email text-black title-font"/>
-        <textarea placeholder=" Write me a message!" class="contact-msg text-black title-font"/>
-        <button class="btn bg-white text-black contact-btn title-font">Send</button>
+        <div class="contact-field">
+            <label class="contact-label" for="contact-name">Name</label>
+            <input
+                id="contact-name"
+                type="text"
+                placeholder="Enter your name…"
+                class="contact-input"
+            />
+        </div>
+        <div class="contact-field">
+            <label class="contact-label" for="contact-email">Email</label>
+            <input
+                id="contact-email"
+                type="email"
+                placeholder="Enter your email…"
+                class="contact-input"
+            />
+        </div>
+        <div class="contact-field">
+            <label class="contact-label" for="contact-msg">Message</label>
+            <textarea
+                id="contact-msg"
+                placeholder="Write me a message!"
+                class="contact-input contact-textarea"
+            ></textarea>
+        </div>
+        <button class="contact-btn">Send Message</button>
     </div>
-    <h1 class="link-header-font m-auto">Links</h1>
-    <a class="link-font m-auto" href="https://www.artstation.com/dmbsth99">https://www.artstation.com/dmbsth99</a>
-    <a class="link-font m-auto" href="https://www.linkedin.com/in/dana-st-hill-7907032b9/">https://www.linkedin.com/in/dana-st-hill-7907032b9/</a>
-    <a class="link-font m-auto" href="https://www.instagram.com/danast.h">https://www.instagram.com/danast.h</a>
-</div>
+</section>
+
+<!-- ── Links ─────────────────────────────────────────── -->
+<section class="section-wrapper links-section">
+    <h2 class="section-heading">Links</h2>
+    <div class="links-grid">
+        <a class="link-card" href="https://www.artstation.com/dmbsth99" target="_blank" rel="noopener">
+            <span class="link-platform">ArtStation</span>
+            <span class="link-url">artstation.com/dmbsth99</span>
+        </a>
+        <a class="link-card" href="https://www.linkedin.com/in/dana-st-hill-7907032b9/" target="_blank" rel="noopener">
+            <span class="link-platform">LinkedIn</span>
+            <span class="link-url">linkedin.com/in/dana-st-hill</span>
+        </a>
+        <a class="link-card" href="https://www.instagram.com/danast.h" target="_blank" rel="noopener">
+            <span class="link-platform">Instagram</span>
+            <span class="link-url">instagram.com/danast.h</span>
+        </a>
+    </div>
+</section>
 
 <style>
-    .content-grid {
-        display: grid;
-        /* grid-template-rows: ; */
-    }
+/* ── Shared ──────────────────────────────────────────── */
+.section-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+}
+.section-heading {
+    font-family: "Gaegu", serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+}
 
-    .specialtytitle{
-font-family: "Patrick Hand SC", serif;
-font-size: 70px;
-text-align: center;
-padding-left: 50px;
-margin-top: -50px;
+/* ── Hero ────────────────────────────────────────────── */
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 0.5rem;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.logoImg {
+    width: clamp(50px, 8vw, 100px);
+}
+.logo-font {
+    font-family: "Gaegu", serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 700;
+    white-space: nowrap;
+    line-height: 1;
+}
+.specialtytitle {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(1.1rem, 3vw, 1.7rem);
+    text-align: center;
+    opacity: 0.85;
+    margin-top: 0.25rem;
+    letter-spacing: 0.05em;
+}
+
+/* ── Balls grid ──────────────────────────────────────── */
+.balls-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+.ball-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem;
+    border-radius: 16px;
+    transition: transform 0.18s ease;
+}
+.ball-btn:hover {
+    transform: scale(1.07) translateY(-3px);
+}
+.ball-btn:active {
+    transform: scale(0.95);
+}
+.ball-img {
+    width: clamp(80px, 14vw, 140px);
+    height: clamp(80px, 14vw, 140px);
+    object-fit: contain;
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.35));
+    transition: filter 0.18s ease;
+}
+.ball-btn:hover .ball-img {
+    filter: drop-shadow(0 8px 20px rgba(0,0,0,0.55));
+}
+.ball-label {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    text-align: center;
+    line-height: 1.25;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .balls-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem 0.75rem;
     }
-    .logo {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: fit-content;
+}
+
+/* ── About ───────────────────────────────────────────── */
+.about-title {
+    text-align: center;
+}
+.about-body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+.about-headshot {
+    width: 100%;
+    max-width: 200px;
+    border-radius: 12px;
+    box-shadow: 6px 6px 0px #000;
+}
+.about-text {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.75;
+    color: inherit;
+}
+@media (max-width: 640px) {
+    .about-body {
+        grid-template-columns: 1fr;
+        justify-items: center;
     }
-    .logoImg {
-        width: 10vw;
-        padding: 1vw;
-    }
-    .logo-font {
-        font-size: 8vw;
-    }
-    .table-grid{
-        height: 50vw;
-        display:grid;
-        grid-template-columns: 10% 10% 10% 10% 10% 10% 10% 10% 10% 10%;
-        grid-template-rows: 10% 10% 10% 10% 10% 10% 10% 10% 10% 10%;
-        margin: auto;
-    }
-    .table-img {
-        grid-column: 1/11;
-        width: 100vw;
-        z-index: 0;
-    }
-    .table-ball {
-        /* width: 13vw; */
-        padding: 1vw;
-        z-index: 1;
-        border-radius: 100%;
-    }
-    .table-ball:hover {
-        cursor: pointer;
-        padding: 0;
-        /* box-shadow: rgba(0, 0, 0, 0.56) 0px 22px 70px 4px; */
-        box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px;
-    }
-    .ball1{
-        grid-column: 3;
-        grid-row: 3;
-    }
-    .ball2 {
-        grid-column: 7;
-        grid-row: 8;
-    }
-    .ball3 {
-        grid-column: 4;
-        grid-row: 7;
-    }
-    .ball4 {
-        grid-column: 2;
-        grid-row: 6;
-    }
-    .ball5 {
-        grid-column: 7;
-        grid-row: 5;
-    }
-    .ball6 {
-        grid-column: 5;
-        grid-row: 4;
-    }
-    .hero {
-        z-index: 1;
-        display: grid;
-        /* grid-template-rows: 60% 40%; */
-        width: 90vw;
-        margin: auto;
-        background-color: white;
-        text-align: center;
-        /* height: fit-content;
-        height: 35vh; */
-        padding: 20px;
-        border-radius: 100px;
-    }
-    .about-me {
-        
-        grid-row: 2;
-        display: grid;
-        grid-template-columns: 20% 70%;
-        padding: 40px;
-        padding-top: 0;
-        justify-content: center;
-        align-items: center;
-        column-gap: 40px;
-        
-    }
-    .about-h1 {
-        /* width: 100%; */
-        color: black;
-        grid-column: 2;
-    }
-    .about-img {
-        grid-column: 1;
-        /* height: 30%; */
-        aspect-ratio: 1/1.5;
+    .about-headshot {
+        max-width: 160px;
+        max-height: 180px;
         object-fit: cover;
-        margin: auto;
     }
-    .about-p{
-        grid-column: 2;
-        /* width: 65%; */
-        color: black;
-        font-size: 1.9vw;
-        line-height: 1.2;
-    }
-    .knowledge {
-        width: 80vw;
-        margin: auto;
-    }
-    .contact {
-        background-color: white;
-        display: grid;
-        grid-template-columns: 20% 80%;
-        grid-template-rows: auto auto auto auto auto;
-        padding-bottom: 2vw;
-        /* padding-left: 3vw; */
-        margin: 5vw;
-        border-radius: 100px;
-        row-gap: 10px;
-    }
-    .contact-header {
-        grid-column: 1 / 4;
+    .about-text {
         text-align: center;
-        width: 50%;
-        margin: auto;
-        font-size: 3vw;
     }
-    .contact-label {
-        grid-column: 1;
-        width: 100%;
-        text-align: end;
-        font-size: 3vw;
-    }
-    .contact-name{
-        grid-column: 2;
-        grid-row: 2;
-        border-radius: 20px;
-        border: 3px solid black;
-        width: 90%;
-        font-size: 3vw;
-    }
-    .contact-email{
-        grid-column: 2;
-        grid-row: 3;
-        border-radius: 20px;
-        border: 3px solid black;
-        width: 90%;
-        font-size: 3vw;
-    }
-    .contact-msg{
-        grid-column: 2;
-        grid-row: 4;
-        border-radius: 20px;
-        border: 3px solid black;
-        width: 90%;
-        height: 15vw;
-        font-size: 3vw;
-    }
-    .contact-btn {
-        grid-column: 1 / 4;
-        text-align: center;
-        width: 50%;
-        margin: auto;
-        border: 3px solid black;
-         height: auto;
-        border-radius: 100px;
-        font-size: 3vw;
-    }
-    .contact-btn:hover{
-        color: white;
-        background-color: black;
-    }
-    .link-header-font {
-        font-family: "Gaegu", serif;
-        font-weight: 400;
-        font-style: normal;
-        font-size: 6vw;
-    }
-    .link-font{
-        font-family: "Gaegu", serif;
-        font-weight: 400;
-        font-style: normal;
-        font-size: 3vw;
-        text-decoration: underline;
-    }
+}
+
+/* ── Skills ──────────────────────────────────────────── */
+.knowledge {
+    display: flex;
+    justify-content: center;
+}
+.softwares {
+    width: 100%;
+    max-width: 800px;
+}
+
+/* ── Contact ─────────────────────────────────────────── */
+.contact {
+    background: white;
+    border-radius: 24px;
+    border: 3px solid #000;
+    box-shadow: 6px 6px 0 #000;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 680px;
+    margin: 0 auto;
+}
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.contact-label {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+    font-weight: 700;
+    color: #000;
+}
+.contact-input {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    border: 2px solid #000;
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    color: #000;
+    background: #fafafa;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.contact-input:focus {
+    border-color: #000;
+    box-shadow: 3px 3px 0 #000;
+}
+.contact-textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+.contact-btn {
+    background: #000;
+    color: #fff;
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+    border: 3px solid #000;
+    border-radius: 999px;
+    padding: 0.75rem 2.5rem;
+    cursor: pointer;
+    align-self: center;
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+    letter-spacing: 0.05em;
+}
+.contact-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+/* ── Links ───────────────────────────────────────────── */
+.links-section {
+    padding-bottom: 5rem;
+}
+.links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+.link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background: white;
+    border: 3px solid #000;
+    border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 4px 4px 0 #000;
+    text-decoration: none;
+    color: #000;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.link-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+.link-platform {
+    font-family: "Gaegu", serif;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+}
+.link-url {
+    font-family: "Patrick Hand SC", serif;
+    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    color: #000;
+    opacity: 0.6;
+    text-decoration: underline;
+    word-break: break-all;
+}
 </style>
